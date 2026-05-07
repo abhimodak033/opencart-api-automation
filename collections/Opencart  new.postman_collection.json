@@ -1,0 +1,1467 @@
+{
+  "info": {
+    "_postman_id": "1b6cc60b-eec1-4f88-bcbf-7babb5dbe456",
+    "name": "Opencart  new",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "23420400",
+    "_collection_link": "https://go.postman.co/collection/23420400-1b6cc60b-eec1-4f88-bcbf-7babb5dbe456?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Positive  Tests (chaining)",
+      "item": [
+        {
+          "name": "Login - Scession Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "var jsondata = pm.response.json();\r",
+                  "pm.test(\"check success message\", ()=>{\r",
+                  "    pm.expect(jsondata.success).to.eql(\"Success: API session successfully started!\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 1000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"api_token\",jsondata.api_token);\r",
+                  "console.log(\"Final URL:\", pm.request.url.toString());\r",
+                  "console.log(\"RESPONSE:\", jsondata);\r",
+                  "console.log(\"TOKEN:\", jsondata.api_token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "username",
+                  "value": "newman"
+                },
+                {
+                  "type": "text",
+                  "key": "key",
+                  "value": "ttiejidRPnr7l73OpqcL1yrqKg3d2gHfMGkRD7LQHI4Akq712wXOznMCANCW2MorqShqXWJlXm2kNuRFHI8gnrLypiy4PGyxIIIzyJRb6DWrIvJ6A1BSq5e4HFmBGrtaiAJFd3crDZ1WXsR5qE2X160ImcVSaKZMbcwVNvbh4vy0wm5HOzx7bXD32nfVZhmByXf477B2IYgeWXpT1jVRF5dEJpQROYiemSNkE6BjKNTPxIhykqmCyiuAvhhGPVFT"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}api/login",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/login\" \\\r\n  -d \"username=YOUR_API_USERNAME\" \\\r\n  -d \"key=YOUR_API_KEY\""
+          },
+          "response": []
+        },
+        {
+          "name": "Cart - Add product to cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "var jsondata = pm.response.json();\r",
+                  "pm.test(\"check success message\", ()=>{\r",
+                  "    pm.expect(jsondata.success).to.eql(\"Success: You have modified your shopping cart!\");\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"product_id\",\"41\");\r",
+                  "pm.collectionVariables.set(\"quantity\",\"3\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "product_id",
+                  "value": "{{product_id}}"
+                },
+                {
+                  "type": "text",
+                  "key": "quantity",
+                  "value": "{{quantity}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "cart",
+                "add&api_token={{api_token}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+          },
+          "response": []
+        },
+        {
+          "name": "Cart - Get product from cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "var jsondata = pm.response.json();\r",
+                  "// var target_id = pm.collectionVariables.get(\"product_id\");\r",
+                  "\r",
+                  "// var product = jsondata.products.find(p => p.product_id == target_id);\r",
+                  "// pm.test(\"Product found in cart\", function () {\r",
+                  "//     pm.expect(product).to.not.be.undefined;\r",
+                  "// });\r",
+                  "\r",
+                  "// if (product) {\r",
+                  "//     pm.collectionVariables.set(\"cart_id_key\", product.key);\r",
+                  "// }\r",
+                  "pm.collectionVariables.set(\"cart_id_key\",jsondata.products[0].cart_id);\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/cart/products&api_token={{api_token}}",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "cart",
+                "products&api_token={{api_token}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost/opencart/index.php?route=api/cart/products&api_token=YOUR_TOKEN\""
+          },
+          "response": []
+        },
+        {
+          "name": "Cart - Update existing product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Successful POST request\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 200]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{api_token}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "query",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "key",
+                  "value": "{{cart_id_key}}"
+                },
+                {
+                  "type": "text",
+                  "key": "quantity",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}api/cart/edit&api_token={{api_token}}",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "cart",
+                "edit&api_token={{api_token}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/edit&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\" \\\r\n  -d \"quantity=2\""
+          },
+          "response": []
+        },
+        {
+          "name": "Cart - Delete product from cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.collectionVariables.unset(\"product_id\");\r",
+                  "pm.collectionVariables.unset(\"quantity\");\r",
+                  "pm.collectionVariables.unset(\"cart_id_key\");\r",
+                  "pm.collectionVariables.unset(\"api_token\");\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "key",
+                  "value": "{{cart_id_key}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}api/cart/remove&api_token={{api_token}}",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "cart",
+                "remove&api_token={{api_token}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/remove&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative Tests",
+      "item": [
+        {
+          "name": "Login",
+          "item": [
+            {
+              "name": "Login - Missing username",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Login should fail with invalid credentials\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"api_token should NOT be returned\", function () {\r",
+                      "    pm.expect(res.api_token).to.be.undefined;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Status code should indicate failure (ideal)\", function () {\r",
+                      "    pm.expect(pm.response.code).to.not.equal(200);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "username",
+                      "value": ""
+                    },
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "RWIHDW3YZiAPjs3NlLJdHJtSr64YJ8IEps8FApmWX4aYdwXb6h0rhkIMIzH7NKOoZ5JOZZfe2spLFjkgd3loN5N6XOEJQe7prg6lBfRuCok8PSQsPUvucGaXqW3qaJOUrCz7ONFVMnfpCJfvEYA24jG1HNsv8f67VkkPixcVOYr7u0YrLywVoiZQrBzZCcQegqVfiKSInvhAv8aC8NODXjODbRrRvr3Pt8KD2A1yt1P7gipsg7KubydXyzRApRVy"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/login",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/login\" \\\r\n  -d \"username=YOUR_API_USERNAME\" \\\r\n  -d \"key=YOUR_API_KEY\""
+              },
+              "response": []
+            },
+            {
+              "name": "Login - Missing key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Response should NOT be empty\", function () {\r",
+                      "    pm.expect(Object.keys(res).length).to.be.above(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Error message should be present\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "username",
+                      "value": "demo1"
+                    },
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/login",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/login\" \\\r\n  -d \"username=YOUR_API_USERNAME\" \\\r\n  -d \"key=YOUR_API_KEY\""
+              },
+              "response": []
+            },
+            {
+              "name": "Login - Invalid credentials",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Response should not be empty\", function () {\r",
+                      "    pm.expect(Object.keys(res).length).to.be.above(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Error message should be present\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Status code should indicate failure\", function () {\r",
+                      "    pm.expect(pm.response.code).to.not.equal(200);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "username",
+                      "value": "de"
+                    },
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "JdHJtSr64YJ8IEps8FApmWX4aYdwXb6h0rhkIMIzH7NKOoZ5JOZZfe2spLFjkgd3loN5N6XOEJQe7prg6lBfRuCok8PSQsPUvucGaXqW3qaJOUrCz7ONFVMnfpCJfvEYA24jG1HNsv8f67VkkPixcVOYr7u0YrLywVoiZQrBzZCcQegqVfiKSInvhAv8aC8NODXjODbRrRvr3Pt8KD2A1yt1P7gipsg7KubydXyzRApRVy"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/login",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/login\" \\\r\n  -d \"username=YOUR_API_USERNAME\" \\\r\n  -d \"key=YOUR_API_KEY\""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Add to cart",
+          "item": [
+            {
+              "name": "Cart - Missing product id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Error for missing product_id\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Product should not be added\", function () {\r",
+                      "    pm.expect(res.success).to.be.undefined;\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Invalid product id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Invalid product should fail\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "1000"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "4"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Missing Quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Missing quantity should fail\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "40"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Negative quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Negative quantity should not be accepted\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "40"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "-5"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Zero quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Zero quantity behavior\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "39"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "0"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Non numeric quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Invalid quantity format\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "41"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "abc"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Non numeric product id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Invalid productid format\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "adv"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Large quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Large quantity should be handled properly\", function () {\r",
+                      "    pm.expect(res.error || res.success).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "product_id",
+                      "value": "40"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "100000"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/add&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "add&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/add&api_token=YOUR_TOKEN\" \\\r\n  -d \"product_id=40\" \\\r\n  -d \"quantity=1\""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cart - Update",
+          "item": [
+            {
+              "name": "Cart - Missing cart id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Invalid key should fail\", function () {\r",
+                      "    pm.expect(res.error).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "value",
+                      "value": "{{api_token}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "query",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/edit&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "edit&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/edit&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\" \\\r\n  -d \"quantity=2\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Missing quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.text(); // not json because of HTML notice\r",
+                      "\r",
+                      "pm.test(\"Should not expose internal errors\", function () {\r",
+                      "    pm.expect(res).to.not.include(\"Undefined index\");\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "value",
+                      "value": "{{api_token}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "query",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "17"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/edit&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "edit&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/edit&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\" \\\r\n  -d \"quantity=2\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Invalid key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.text(); // not json because of HTML notice\r",
+                      "\r",
+                      "pm.test(\"Should not expose internal errors\", function () {\r",
+                      "    pm.expect(res).to.not.include(\"Undefined index\");\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "value",
+                      "value": "{{api_token}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "query",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "6664"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/edit&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "edit&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/edit&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\" \\\r\n  -d \"quantity=2\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Negative quantity",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.text(); // not json because of HTML notice\r",
+                      "\r",
+                      "pm.test(\"Should not expose internal errors\", function () {\r",
+                      "    pm.expect(res).to.not.include(\"Undefined index\");\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "value",
+                      "value": "{{api_token}}",
+                      "type": "string"
+                    },
+                    {
+                      "key": "in",
+                      "value": "query",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "21"
+                    },
+                    {
+                      "type": "text",
+                      "key": "quantity",
+                      "value": "-3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/edit&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "edit&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/edit&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\" \\\r\n  -d \"quantity=2\""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete from cart",
+          "item": [
+            {
+              "name": "Cart - Delete without key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Deleting already deleted item should fail\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": []
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/remove&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "remove&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/remove&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Delete with invalid key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Deleting already deleted item should fail\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});\r",
+                      "\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "asdjs452"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/remove&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "remove&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/remove&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\""
+              },
+              "response": []
+            },
+            {
+              "name": "Cart - Delete same cart",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "let res = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Deleting already deleted item should fail\", function () {\r",
+                      "    pm.expect(res.error || !res.success).to.be.true;\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "type": "text",
+                      "key": "key",
+                      "value": "22"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}api/cart/remove&api_token={{api_token}}",
+                  "host": [
+                    "{{base_url}}api"
+                  ],
+                  "path": [
+                    "cart",
+                    "remove&api_token={{api_token}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X POST \"http://localhost/opencart/index.php?route=api/cart/remove&api_token=YOUR_TOKEN\" \\\r\n  -d \"key=CART_KEY\""
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.collectionVariables.set(\"ip\",\"127.0.0.1\");\r",
+          "pm.collectionVariables.set(\r",
+          " \"base_url\",\r",
+          " \"http://\" + pm.collectionVariables.get(\"ip\") + \"/opencart/upload/index.php?route=\"\r",
+          ");\r",
+          "\r",
+          "//console.log(\"BASE_URL:\", pm.collectionVariables.get(\"base_url\"));\r",
+          "//console.log(\"FINAL URL:\", pm.request.url.toString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "api_token",
+      "value": ""
+    },
+    {
+      "key": "cart_id_key",
+      "value": ""
+    },
+    {
+      "key": "ip",
+      "value": ""
+    }
+  ]
+}
